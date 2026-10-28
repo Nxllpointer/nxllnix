@@ -24,6 +24,12 @@
       virtualisation.docker.enable = true;
       users.users.${globalconfig.username}.extraGroups = ["docker"];
 
+      programs.virt-manager.enable = true;
+
+      users.groups.libvirtd.members = ["nxll"];
+
+      virtualisation.libvirtd.enable = true;
+
       persisted.directories = lib.mkIf globalconfig.impermanence.enable [
         "/var/lib/docker"
       ];
