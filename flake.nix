@@ -32,8 +32,6 @@
       inputs.home-manager.follows = "";
     };
 
-    yazi.url = "github:sxyazi/yazi";
-
     rhythia-git = {
       url = "github:Rhythia/sound-space-plus";
       flake = false;
@@ -50,11 +48,9 @@
   nixConfig = {
     extra-substituters = [
       "https://noctalia.cachix.org"
-      "https://yazi.cachix.org"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="
     ];
   };
 
