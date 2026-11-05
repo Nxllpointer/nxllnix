@@ -10,6 +10,7 @@
     import-tree.url = "github:vic/import-tree";
 
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs-master.url = "github:nixos/nixpkgs?ref=master";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -38,6 +39,11 @@
     };
 
     corecycler.url = "github:Daaboulex/linux-corecycler";
+
+    llama-cpp = {
+      url = "github:ggml-org/llama.cpp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     extra-modules = {
       url = "git+https://gitlab.com/empty-repo/empty.git?rev=e84d7b81f0033399e325b8037ed2b801a5c994e0";

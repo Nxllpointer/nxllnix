@@ -4,7 +4,7 @@ hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("F11", hl.dsp.window.fullscreen())
 
-hl.bind("SUPER + SUPER_L", hl.dsp.exec_raw("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER_L", hl.dsp.exec_raw("noctalia msg panel-toggle launcher"), { release = true })
 hl.bind("SUPER + V", hl.dsp.exec_raw("noctalia msg panel-toggle clipboard"))
 hl.bind("Print", hl.dsp.exec_raw("noctalia msg screenshot-region"))
 
