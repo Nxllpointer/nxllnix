@@ -22,6 +22,12 @@
             libreoffice
             cameractrls-gtk4
             jetbrains.idea
+            kdePackages.ark
+            kdePackages.elisa
+            kdePackages.gwenview
+            kdePackages.okular
+            kdePackages.kate
+            kdePackages.dolphin
           ];
 
           persisted.directories = lib.mkIf globalconfig.impermanence.enable [
