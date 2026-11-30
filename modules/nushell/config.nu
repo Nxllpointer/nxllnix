@@ -16,7 +16,7 @@ def _custom_ctrlw [] {
 }
 
 $env.config.show_banner = false
-$env.config.keybindings = [
+$env.config.keybindings ++= [
   {
     modifier: control
     keycode: char_w

@@ -14,7 +14,7 @@
               {
                 monitor = "";
                 fit_mode = "cover";
-                path = toString ./wallpaper.png;
+                path = "${./wallpaper.png}";
               }
             ];
           };
