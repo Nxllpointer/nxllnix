@@ -50,11 +50,11 @@
 
             no-models-autoload = true;
             models-max = 1;
-            sleep-idle-seconds = 15 * 60;
+            # sleep-idle-seconds = 15 * 60;
 
             metrics = true;
 
-            webui-config-file = toString ./llama-web.config.json;
+            webui-config-file = "${./llama-web.config.json}";
 
             models-preset =
               let
@@ -71,8 +71,14 @@
                   fit = "off";
                   n-gpu-layers = "all";
                   n-cpu-moe = 35;
+                  # cpu-moe = true;
                   ubatch-size = 4096;
                   batch-size = 4096;
+
+                  parallel = 2;
+                  ctx-size = 100000;
+                  kv-unified-per-slot = 100000;
+                  kv-unified = true;
 
                   temperature = 0.6;
                   top-p = 0.95;
@@ -88,15 +94,9 @@
 
                     threads = 6;
 
-                    flash-attn = "on";
+                    cache-ram = 512;
 
-                    parallel = 2;
-                    ctx-size = 100000;
-                    kv-unified-per-slot = 100000;
-                    kv-unified = true;
-
-                    cache-prompt = true;
-                    cache-ram = 1024;
+                    no-warmup = true;
 
                     reasoning-preserve = true;
 
@@ -106,8 +106,34 @@
                     repeat-penalty = 1.0;
 
                     # Disable EM and EN dash
-                    grammar = "root ::= [^\u2013\u2014]*";
+                    grammar = "root ::= [^\\u2013\\u2014]*";
                   };
+
+                  # https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF
+                  "Dense/LFM3-1.7B" =
+                    configure-model
+                      {
+                        repoId = "LiquidAI/LFM3-1.7B-GGUF";
+                        rev = "bad5729bba61d076fff20d2548e62526665af215";
+                        m = "LFM3-1.7B-QAD-Q4_0.gguf";
+                        mHash = "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452";
+                      } {
+                        # load-on-startup = true;
+
+                        fit = "off";
+                        n-gpu-layers = "all";
+                        ubatch-size = 512;
+                        batch-size = 512;
+
+                        parallel = 2;
+                        kv-unified-per-slot = 262144;
+                        kv-unified = true;
+
+                        temperature = 0.1;
+                        top-k = 50;
+                        repeat-penalty = 1.1;
+                      }
+                      // kv-quant "q8_0";
 
                   # https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF
                   "Dense/Ornith-1.5-9B-MTP" =
@@ -122,21 +148,26 @@
                         # MTP built in
                       }
                       {
-                        # load-on-startup = true;
+                        load-on-startup = true;
 
                         fit = "off";
                         n-gpu-layers = "all";
                         ubatch-size = 512;
                         batch-size = 512;
 
-                        spec-type = "draft-mtp";
-                        spec-draft-n-max = 1;
+                        parallel = 2;
+                        ctx-size = 100000;
+                        kv-unified-per-slot = 100000;
+                        kv-unified = true;
+
+                        # spec-type = "draft-mtp";
+                        # spec-draft-n-max = 1;
 
                         temperature = 0.6;
                         top-p = 0.95;
                         top-k = 20;
                       }
-                      // kv-quant "q4_0";
+                      // kv-quant "q8_0";
                   
                   # https://huggingface.co/peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF
                   "MoE/Cyber-Tiel-Coder-35B-A3B" =
@@ -152,11 +183,11 @@
                         mHash = "fb4bc6c873afb6106b5eacc670a06fcd45052228c858de812d0426c8cea536dc";
                         mm = "mmproj-BF16.gguf";
                         mmHash = "d9ce31026d1cb1f3f8d5152e2e2a014d9d2b302b6c93a7dc07bb0a0487f52837";
-                        # mtp = "mtp-Cyber-Tiel-Coder-35B-A3B.gguf";
-                        # mtpHash = "34f22d95765353f538f035119d7a73fda72b3ac1a4dd083e234d5eb10e5ae341";
+                        mtp = "mtp-Cyber-Tiel-Coder-35B-A3B.gguf";
+                        mtpHash = "34f22d95765353f538f035119d7a73fda72b3ac1a4dd083e234d5eb10e5ae341";
                       }
                       {
-                        load-on-startup = true;
+                        # load-on-startup = true;
                       }
                     // qwen35moe;
 
