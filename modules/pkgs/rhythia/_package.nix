@@ -18,7 +18,7 @@
   libXinerama,
   libXrandr,
   libXrender,
-  libz,
+  zlib,
   udev,
   SDL2,
 }:
@@ -45,7 +45,7 @@ stdenv.mkDerivation {
     libXinerama
     libXrandr
     libXrender
-    libz
+    zlib
     udev
     SDL2
   ];
